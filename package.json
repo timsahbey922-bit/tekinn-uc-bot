@@ -1,0 +1,14 @@
+
+{
+  "name": "tekinn-uc-bot",
+  "version": "1.0.0",
+  "description": "FREE UC SHADOW Telegram Bot",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "telegraf": "^4.16.3"
+  }
+}
