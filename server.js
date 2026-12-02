@@ -46,7 +46,7 @@ Ballar virtual hisoblanadi. Ularni hamkorimiz orqali PUBG UC ga almashtirish imk
 `;
 
   await ctx.reply(message, Markup.inlineKeyboard([
-    [Markup.button.url("🌐 SAYTGA KIRISH", SITE_URL)],
+    [Markup.button.webApp("🌐 SAYTGA KIRISH", SITE_URL)],
     [Markup.button.url("🤝 HAMKOR", "https://t.me/xlnae")]
   ]));
 });
