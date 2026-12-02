@@ -1,6 +1,7 @@
 
 import { Telegraf, Markup } from "telegraf";
 import { createServer } from "node:http";
+import { createHmac, timingSafeEqual } from "node:crypto";
 import admin from "firebase-admin";
 
 const BOT_TOKEN = process.env.BOT_TOKEN;
