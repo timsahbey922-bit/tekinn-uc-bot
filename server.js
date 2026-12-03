@@ -250,9 +250,15 @@ server.listen(process.env.PORT || 3000, "0.0.0.0", () => {
 });
 
 // START BOT
-bot.launch().then(() => {
-  console.log("FREE UC SHADOW bot ishga tushdi!");
-}).catch(console.error);
+console.log("Telegram bot ishga tushmoqda...");
+
+bot.launch()
+  .then(() => {
+    console.log("FREE UC SHADOW bot muvaffaqiyatli ishga tushdi!");
+  })
+  .catch((error) => {
+    console.error("BOT ISHGA TUSHMADI:", error);
+  });
 
 process.once("SIGINT", () => bot.stop("SIGINT"));
 process.once("SIGTERM", () => bot.stop("SIGTERM"));
