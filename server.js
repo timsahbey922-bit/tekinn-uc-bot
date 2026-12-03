@@ -100,6 +100,10 @@ const server = createServer(async (req, res) => {
 
       const decoded = await admin.auth().verifyIdToken(idToken);
 
+      const isOwner =
+        !!process.env.OWNER_UID &&
+        decoded.uid === process.env.OWNER_UID;
+
       const userRef = db.collection("players").doc(decoded.uid);
       const userDoc = await userRef.get();
 
@@ -110,8 +114,12 @@ const server = createServer(async (req, res) => {
             decoded.email?.split("@")[0] ||
             "PLAYER",
           points: 0,
-          rank: "DEFAULT",
+          rank: isOwner ? "OWNER" : "DEFAULT",
           createdAt: admin.firestore.FieldValue.serverTimestamp()
+        });
+      } else if (isOwner) {
+        await userRef.update({
+          rank: "OWNER"
         });
       }
 
@@ -130,7 +138,6 @@ const server = createServer(async (req, res) => {
       });
     }
   }
-
   // TELEGRAM AUTHENTICATION
   if (req.url === "/api/telegram-auth" && req.method === "POST") {
     try {
@@ -177,7 +184,7 @@ const server = createServer(async (req, res) => {
         .digest("hex");
 
       const receivedBuffer = Buffer.from(receivedHash, "hex");
-      const expectedBuffer = Buffer.from(expectedHash, "hex");
+       const expectedBuffer = Buffer.from(expectedHash, "hex");
 
       if (!timingSafeEqual(receivedBuffer, expectedBuffer)) {
         throw new Error("Telegram imzosi tasdiqlanmadi");
