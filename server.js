@@ -114,13 +114,13 @@ const server = createServer(async (req, res) => {
             decoded.email?.split("@")[0] ||
             "PLAYER",
           points: 0,
-          rank: isOwner ? "OWNER" : "DEFAULT",
+          rank: isOwner ? "SHADOW" : "DEFAULT",
           createdAt: admin.firestore.FieldValue.serverTimestamp()
         });
-      } else if (isOwner) {
-        await userRef.update({
-          rank: "OWNER"
-        });
+       } else if (isOwner) {
+  await userRef.update({
+    rank: "SHADOW"
+  });
       }
 
       const profile = await userRef.get();
